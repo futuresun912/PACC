@@ -1,0 +1,9 @@
+function [names,K,dimensions]=pacc_tasks()
+% Table 2 excluding the nonpredictive Genbase protein identifier.
+names={'artificial','scene','emotions','flags','yeast','birds','genbase','medical', ...
+    'enron','languagelog','mediamill','bibtex','corel5k'};
+K=[10*ones(1,8) 3*ones(1,5)];
+dimensions=[10000 2 5;2407 294 6;593 72 6;194 19 7;2417 103 14;645 260 19; ...
+    662 1185 27;978 1449 45;1702 1001 53;1460 1004 75;43907 120 101; ...
+    7395 1836 159;5000 499 374];
+end

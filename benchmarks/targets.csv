@@ -1,0 +1,14 @@
+dataset,table_exact,table_macro,exact,macro
+artificial,1,1,0.265,0.556
+scene,3,4,0.510,0.610
+emotions,3,4,0.264,0.645
+flags,3,4,0.182,0.614
+yeast,3,4,0.165,0.395
+birds,3,4,0.424,0.256
+genbase,3,4,0.967,0.652
+medical,3,4,0.419,0.300
+enron,3,4,0.050,0.166
+languagelog,3,4,0.162,0.059
+mediamill,3,4,0.137,0.210
+bibtex,3,4,0.020,0.123
+corel5k,3,4,0.003,0.037
