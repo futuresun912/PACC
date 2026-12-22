@@ -1,0 +1,14 @@
+{
+  "grid": 2048,
+  "sigmoid_fraction_bits": 31,
+  "max_product_error_units": 9,
+  "enumeration_points": 49,
+  "population_lower": "0.218753607192",
+  "population_upper": "0.218753722591",
+  "enclosure_width_upper": "0.000000115399",
+  "cv_assumption": "10 equal data-independent folds, iid rows, prespecified inductive fits",
+  "cv_reference": "0.265",
+  "cv_rounding_threshold": "0.2645",
+  "cv_binomial_p_upper": "0.218753723",
+  "cv_tail_upper": "0.000818991692"
+}
