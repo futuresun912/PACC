@@ -1,0 +1,9 @@
+/input/
+/raw/
+/study/
+*.asv
+*.mex*
+*.pyc
+__pycache__/
+octave-workspace
+.DS_Store
