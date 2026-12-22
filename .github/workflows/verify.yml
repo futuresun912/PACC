@@ -1,0 +1,42 @@
+name: MATLAB and Octave
+on:
+  push:
+    paths-ignore: ['**.md', '**.csv']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  matlab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: matlab-actions/setup-matlab@v3
+      - uses: matlab-actions/run-command@v3
+        with:
+          startup-options: -singleCompThread
+          command: >-
+            addpath('tests','benchmarks'); test_pacc();
+            q=pacc_bayes(512); assert(q.upper<.221);
+            a=run_artificial(1009); assert(all(isfinite(a(:))));
+            fprintf('Synthetic mean EM %.6f, Macro-F1 %.6f\n',mean(a(:,3)),mean(a(:,4)));
+  octave:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get -o Acquire::Retries=2 update -qq
+          sudo apt-get -o Acquire::Retries=2 install -y --no-install-recommends octave python3-numpy python3-scipy
+      - run: octave --no-gui --quiet --eval "addpath('tests','benchmarks'); test_pacc(); demo_pacc();"
+      - run: /usr/bin/python3 tests/test_audit.py
+      - run: /usr/bin/python3 tests/test_release.py
+      - run: /usr/bin/python3 benchmarks/synthetic_bound.py
